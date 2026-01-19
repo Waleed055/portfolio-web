@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+.stat-card {
+    @apply flex flex-row items-center gap-4;
+    color: var(--text-main);
+    border: none;
+    padding: 0;
+}
+
+.stat-value {
+    @apply text-6xl font-bold;
+    color: var(--text-main);
+    font-family: inherit;
+}
+
+.stat-details {
+    @apply flex flex-col items-start leading-tight;
+    font-family: inherit;
+}
+
+.stat-label {
+    @apply text-sm font-normal;
+    color: var(--text-muted);
+}
+
+.stat-details div:last-child {
+    @apply text-sm font-normal;
+    color: var(--text-muted);
+}
+
+/* Responsive Styles */
+@media (max-width: 767px) {
+    .stat-card {
+        gap: 0.75rem;
+    }
+
+    .stat-value {
+        font-size: 3rem;
+    }
+
+    .stat-label,
+    .stat-details div:last-child {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-card {
+        gap: 0.5rem;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+    }
+
+    .stat-label,
+    .stat-details div:last-child {
+        font-size: 0.75rem;
+    }
+}

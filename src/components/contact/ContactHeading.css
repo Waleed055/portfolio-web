@@ -1,0 +1,57 @@
+.contact-heading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.contact-title {
+    color: #ffffff;
+    margin: 0;
+    text-align: center;
+    font-family: 'Grandstander', cursive;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0;
+}
+
+.contact-title-highlight {
+    color: var(--primary-color);
+}
+
+.contact-title-underline {
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(to right, #40AFF5, transparent);
+    border-radius: 2px;
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+.contact-title-underline.animate {
+    animation: growLineContact 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes growLineContact {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-title {
+        font-size: 28px;
+    }
+
+    .contact-title-underline {
+        width: 100px;
+    }
+}

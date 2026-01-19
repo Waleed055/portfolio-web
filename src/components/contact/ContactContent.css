@@ -1,0 +1,232 @@
+.contact-content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+
+}
+
+.contact-description {
+    color:#FFFFFF;
+  
+    max-width: 600px;
+    margin-bottom: 10px;
+    font-family: 'Geologica', sans-serif;
+  font-weight: 400;       /* Regular */
+  font-size: 16px;
+  line-height: 1;         /* 100% */
+  letter-spacing: 0;
+
+}
+
+.contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 450px;
+ 
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+   border: 1px solid #40AFF5;
+       border-radius: 10px;
+    padding: 18px 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    gap: 20px;
+}
+
+.contact-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.card-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.card-info {
+    flex: 1;
+    text-align: left;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.card-arrow {
+    width: 18px;
+    height: 18px;
+    color: var(--primary-color);
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-arrow svg {
+    width: 100%;
+    height: 100%;
+}
+
+.contact-divider {
+    width: 100%;
+    max-width: 600px;
+    height: 2px;
+    background:#40AFF5;
+    margin: 10px 0;
+}
+
+.social-icons-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding-bottom: 20px;
+}
+
+.social-pill {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    padding: 11px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-pill:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--glow-color);
+}
+
+.social-pill img,
+.social-pill svg {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    color: #ffffff;
+    filter: brightness(0) invert(1);
+}
+
+.social-pill svg {
+    filter: none;
+    /* SVGs already use currentColor/color */
+}
+
+.social-pill:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.social-pill:hover svg {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .contact-description {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+
+    .contact-cards {
+        max-width: 100%;
+    }
+
+    .contact-card {
+        padding: 15px 20px;
+    }
+
+    .card-info {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-content-container {
+        gap: 30px;
+    }
+
+    .contact-description {
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+    }
+
+    .contact-cards {
+        max-width: 100%;
+        gap: 15px;
+    }
+
+    .contact-card {
+        padding: 14px 18px;
+    }
+
+    .card-info {
+        font-size: 0.9rem;
+    }
+
+    .card-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .card-arrow {
+        width: 16px;
+        height: 16px;
+    }
+
+    .social-pill {
+        width: 34px;
+        height: 34px;
+        padding: 8px;
+    }
+
+    .social-pill img,
+    .social-pill svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .social-icons-row {
+        gap: 10px;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 320px) {
+    .social-pill {
+        width: 30px;
+        height: 30px;
+        padding: 6px;
+    }
+
+    .social-pill img,
+    .social-pill svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .social-icons-row {
+        gap: 8px;
+    }
+}

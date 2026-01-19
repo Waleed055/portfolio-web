@@ -1,0 +1,483 @@
+@import "tailwindcss";
+
+.home-container {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+        sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+        "Segoe UI Symbol", "Noto Color Emoji";
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- BACKGROUND LINES SETTINGS --- */
+.background-lines {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+
+    /* 1. POSITIONING */
+    /* Adjust Top/Bottom/Left/Right to move the lines */
+    top: 40px;
+    /* margin-right: 400px; */
+    /* Distance from top */
+    left: -120px;
+    /* Distance from left */
+
+    /* 2. SIZING */
+    /* Adjust width and height as needed. */
+    /* Currently set to 100% to cover area, change to px or % */
+    width: 88%;
+    height: 100%;
+
+    /* 3. ALIGNMENT */
+    display: flex;
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
+}
+
+.background-lines img {
+    /* 4. IMAGE DIMENSIONS */
+    /* The user requested to adjust this. Change width/height here. */
+    /* Example: width: 50%; height: auto; */
+    width: 70%;
+    /* Let image define width or set % */
+    height: 65%;
+    /* Example: 80% of container height */
+
+    object-fit: cover;
+    /* 'contain' shows whole image, 'cover' fills area */
+    /* opacity: 0.2; */
+    /* 0.0 (transparent) to 1.0 (opaque) */
+}
+
+/* --------------------------------- */
+
+.main-content {
+
+    width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 6rem;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+    .content-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.left-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 10;
+    margin-left: 60px;
+}
+
+.job-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    font-family: "Geologica", sans-serif;
+}
+
+.headline {
+    font-size: 3.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    font-family: 'Grandstander', cursive;
+    perspective: 500px;
+    /* needed for 3D effect */
+}
+
+.letter {
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+}
+
+/* Instead of moving up, we scale to simulate forward motion */
+.letter:hover {
+    transform: scale(2);
+    /* increase size to appear coming forward */
+
+}
+
+.name-gradient {
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-image: linear-gradient(to right, #ffffff, #ffffff);
+    font-family: 'Grandstander', cursive;
+}
+
+.letter:hover {
+    transform: scale(2) rotateX(10deg) rotateY(5deg);
+}
+
+
+
+.description {
+    max-width: 28rem;
+    margin-bottom: 2rem;
+    color: var(--text-muted);
+}
+
+.actions-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.resume-btn {
+    padding: 0.8rem 2.2rem;
+    color: #ffffff;
+    background-color: #000000;
+    border: 1px solid var(--primary-color);
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: 400;
+    line-height: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.resume-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    box-shadow: 0 0 20px var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.socials-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.social-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--primary-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #000000;
+}
+
+.social-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.social-icon:hover {
+    /* background-color:#40AFF5; */
+    border-color: #40AFF5;
+    box-shadow: 0 0 15px var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.INFO {
+    margin-top: -100px;
+}
+
+.stats-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* gap: 9rem; */
+    margin-top: 2rem;
+    width: 100%;
+    margin-left: 200px;
+}
+
+.right-column {
+    height: 60vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.profile-outer-circle {
+    width: 335px;
+    height: 335px;
+    border-radius: 9999px;
+    border: 1px solid var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    left: 100px;
+    margin-top: -200px;
+}
+
+.profile-inner-circle {
+    width: 285px;
+    height: 285px;
+    border-radius: 9999px;
+    background-image: linear-gradient(to bottom, #01050A, #111827);
+    overflow: hidden;
+    position: relative;
+}
+
+.profile-placeholder {
+    /* transition: transform 0.5s ease; */
+
+    width: 130%;
+    margin-left: -30px;
+    /* height: 100%; */
+
+}
+
+/* .profile-placeholder {} */
+
+/* ========================================
+   RESPONSIVE STYLES
+   ======================================== */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+    .main-content {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        padding-top: 5rem;
+    }
+
+    .left-column {
+        margin-left: 0;
+        align-items: center;
+        text-align: center;
+    }
+
+    .INFO {
+        margin-top: 0;
+    }
+
+    .headline {
+        font-size: 3rem;
+    }
+
+    .description {
+        max-width: 100%;
+    }
+
+    .stats-wrapper {
+        margin-left: 0;
+        justify-content: center;
+        gap: 3rem;
+    }
+
+    .profile-outer-circle {
+        left: 0;
+        margin-top: 0;
+        width: 280px;
+        height: 280px;
+    }
+
+    .profile-inner-circle {
+        width: 240px;
+        height: 240px;
+    }
+
+    .right-column {
+        height: auto;
+        margin-top: 2rem;
+    }
+}
+
+/* Mobile Large (481px - 767px) */
+@media (max-width: 767px) {
+    .main-content {
+        padding-top: 5rem;
+        height: auto;
+        min-height: 100vh;
+        padding-bottom: 2rem;
+    }
+
+    .content-grid {
+        gap: 1rem;
+    }
+
+    .job-title {
+        font-size: 1rem;
+    }
+
+    .headline {
+        font-size: 2.5rem;
+    }
+
+    .description {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .actions-wrapper {
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+        align-items: center;
+    }
+
+    .resume-btn {
+        width: 100%;
+        max-width: 250px;
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .socials-wrapper {
+        gap: 1.5rem;
+    }
+
+    .social-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .social-icon img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .stats-wrapper {
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 1.5rem;
+    }
+
+    .profile-outer-circle {
+        width: 250px;
+        height: 250px;
+    }
+
+    .profile-inner-circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .background-lines {
+        top: 5%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 130%;
+        height: 85%;
+    }
+
+    .background-lines img {
+        width: 100%;
+        height: 75%;
+        object-fit: contain;
+    }
+}
+
+/* Mobile (320px - 480px) */
+@media (max-width: 480px) {
+    .main-content {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 4.5rem;
+    }
+
+    .job-title {
+        font-size: 0.9rem;
+    }
+
+    .headline {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .letter:hover {
+        transform: scale(1.5);
+    }
+
+    .description {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .actions-wrapper {
+        gap: 1.25rem;
+    }
+
+    .resume-btn {
+        max-width: 200px;
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .socials-wrapper {
+        gap: 1.25rem;
+    }
+
+    .social-icon {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .social-icon img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .stats-wrapper {
+        gap: 1.5rem;
+    }
+
+    .profile-outer-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .profile-inner-circle {
+        width: 185px;
+        height: 185px;
+    }
+
+    .background-lines {
+        top: 3%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150%;
+        height: 80%;
+    }
+
+    .background-lines img {
+        width: 100%;
+        height: 70%;
+        object-fit: contain;
+    }
+}

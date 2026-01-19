@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@300;600&family=Grandstander:wght@100;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  scroll-behavior: smooth;
+  /* --- THEME COLORS --- */
+  /* Change these to update the entire website's look */
+  --primary-color: #40AFF5;
+  /* The signature blue */
+background: linear-gradient(180deg, #041226 0%, #000000 100%);
+  /* The dark background */
+  --text-main: #ffffff;
+  /* Main text color */
+  --text-muted: #9ca3af;
+  /* Secondary/gray text */
+  --glow-color: rgba(64, 175, 245, 0.5);
+  /* Semi-transparent blue for glow effects */
+
+  /* You can easily swap these to something else, for example:
+     --primary-color: #FF5733; 
+     --bg-color: #1a1a1a; 
+  */
+}

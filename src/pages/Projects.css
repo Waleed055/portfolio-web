@@ -1,0 +1,124 @@
+.projects-section {
+    background-color: var(--bg-color);
+    /* Dark background matching the theme */
+    padding: 4rem 2rem;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* border: 2px solid pink; */
+
+}
+
+.projects-heading {
+    color: #40AFF5;
+    margin: 0 0 30px 0;
+    text-align: center;
+    font-family: 'Grandstander', cursive;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0;
+
+    /* border: 2px solid pink; */
+}
+
+.projects-heading .blue-text {
+    color: #40AFF5;
+}
+
+.projects-heading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    margin-top: 5rem;
+    /* border: 2px solid pink; */
+}
+
+.projects-title-underline {
+
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(to right, #40AFF5, transparent);
+    border-radius: 2px;
+    transform-origin: left;
+    transform: scaleX(0);
+    margin-top: -30px;
+}
+
+.projects-title-underline.animate {
+    animation: growLine 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes growLine {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 columns on desktop */
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columns on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+        /* 1 column on mobile */
+    }
+
+    .projects-heading {
+        font-size: 28px;
+    }
+
+    .projects-section {
+        padding: 3rem 1.5rem;
+    }
+
+    .projects-heading-container {
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .projects-section {
+        padding: 2.5rem 1rem;
+    }
+
+    .projects-heading {
+        font-size: 24px;
+    }
+
+    .projects-title-underline {
+        width: 100px;
+    }
+
+    .projects-heading-container {
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .projects-grid {
+        gap: 1.5rem;
+    }
+}

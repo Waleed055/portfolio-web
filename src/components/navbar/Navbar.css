@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+.navbar {
+
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  /* backdrop-blur-md equivalent */
+  box-shadow: 0 4px 20px var(--glow-color);
+  /* colored shadow using variable */
+  @apply fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl flex items-center justify-between px-10 py-4 bg-black z-[1000];
+}
+
+.navbar-logo {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Geologica", sans-serif;
+  color: var(--text-main);
+  font-size: 1.25rem;
+  font-weight: 500;
+  z-index: 1001;
+}
+
+.navbar-logo:hover {
+  color: var(--primary-color);
+}
+
+.navbar-logo-dot {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Geologica", sans-serif;
+  color: var(--text-main);
+}
+
+.navbar-logo-dot:hover {
+  color: var(--primary-color);
+}
+
+.navbar-links {
+  display: flex;
+  gap: 2rem;
+  color: var(--text-main);
+  list-style: none;
+}
+
+.navbar-link {
+  text-decoration: none;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  color: inherit;
+}
+
+.navbar-link:hover {
+  color: var(--primary-color);
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: var(--text-main);
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.hamburger span.open:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+}
+
+.hamburger span.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger span.open:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+    top: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar-links {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 500px;
+    background-color: rgba(0, 0, 0, 0.98);
+    border: 1px solid rgba(64, 175, 245, 0.3);
+    border-radius: 15px;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px var(--glow-color);
+  }
+
+  .navbar-links.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navbar-links li {
+    text-align: center;
+    width: 100%;
+  }
+
+  .navbar-link {
+    display: block;
+    padding: 0.5rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+    width: 95%;
+    top: 0;
+  }
+
+  .navbar-logo {
+    font-size: 1.1rem;
+  }
+
+  .hamburger span {
+    width: 22px;
+    height: 2.5px;
+  }
+
+  .navbar-links {
+    width: 95%;
+    padding: 1.25rem;
+  }
+
+  .navbar-link {
+    font-size: 1rem;
+  }
+}

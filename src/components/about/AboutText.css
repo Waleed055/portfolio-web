@@ -1,0 +1,25 @@
+.section-subtitle {
+    color: #40AFF5;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.about-text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bio-paragraph {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+.bio-paragraph span.highlight {
+    color: #40AFF5;
+    font-weight: 500;
+}
